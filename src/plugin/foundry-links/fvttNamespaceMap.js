@@ -25,6 +25,9 @@ export const fvttNamespaceMap = new Map([
    ['fvtt.DataModel', 'DataModel'],
    ['FVTTDataModel', 'DataModel'],
 
+   ['fvtt.DataModelValidationFailure', 'DataModelValidationFailure'],
+   ['FVTTDataModelValidationFailure', 'DataModelValidationFailure'],
+
    ['fvtt.Document', 'Document'],
    ['FVTTDocument', 'Document'],
 
@@ -40,4 +43,13 @@ export const fvttNamespaceMap = new Map([
    ['fvtt.EnrichmentOptions', 'EnrichmentOptions'],
 
    ['fvtt.FavoriteFolder', 'FavoriteFolder'],
+
+   ['fvtt.FilePicker', 'FilePicker'],
+   ['FVTTFilePicker', 'FilePicker'],
+
+   ['fvtt.FormGroupConfig', 'FormGroupConfig'],
+   ['FVTTFormGroupConfig', 'FormGroupConfig'],
+
+   ['fvtt.FormInputConfig', 'FormInputConfig'],
+   ['FVTTFormInputConfig', 'FormInputConfig'],
 ]);
