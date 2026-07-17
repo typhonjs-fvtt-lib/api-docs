@@ -16,8 +16,8 @@
 traversal. In addition to normal map-style lookup, stored paths can be evaluated collectively against a candidate
 object, allowing the map to operate as a reusable index of properties, bindings, field definitions, validators, or
 other metadata associated with an object structure.</p>
-<p>Unlike <code>Map&lt;readonly PropertyKey[], V&gt;</code>, lookup does not depend on accessor-array identity. Equivalent paths resolve
-to the same entry even when a new accessor array is supplied:</p>
+<p>Unlike <code>Map&lt;readonly PropertyKey[], V&gt;</code>, lookup does not depend on property-key array identity. Equivalent paths
+resolve to the same entry even when a new property-key array is supplied:</p>
 </div>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-example">
@@ -30,8 +30,8 @@ to the same entry even when a new accessor array is supplied:</p>
 <h4 class="tsd-anchor-link" id="example-1">Example<a href="#example-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">map</span><span class="hl-0">.</span><span class="hl-4">set</span><span class="hl-0">(</span><span class="hl-2">'settings.theme'</span><span class="hl-0">, </span><span class="hl-2">'dark'</span><span class="hl-0">);</span><br><span class="hl-1">map</span><span class="hl-0">.</span><span class="hl-4">get</span><span class="hl-0">([</span><span class="hl-2">'settings'</span><span class="hl-0">, </span><span class="hl-2">'theme'</span><span class="hl-0">]); </span><span class="hl-7">// 'dark'</span>
 </code><button type="button">Copy</button></pre>
 
-<p>Exact array accessors remain necessary for symbols, numeric keys, empty-string keys, and string keys containing
-literal periods.</p>
+<p>Exact array property-key paths remain necessary for symbols, numeric keys, empty-string keys, and string keys
+containing literal periods.</p>
 <h2 id="iterator-families" class="tsd-anchor-link">Iterator families<a href="#iterator-families" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>The collection provides three complementary iterator families:</p>
 <ul>
@@ -191,7 +191,7 @@ by node identity. Candidate-independent subtree iterators visit only terminal en
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="constructorpropertypathmap"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">PropertyPathMap</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#constructorpropertypathmapv">V</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">entries</span><span class="tsd-signature-symbol">?:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Iterable.html" class="tsd-signature-type external" target="_blank">Iterable</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-symbol">[</span><a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">,</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><span class="tsd-signature-symbol">]</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/_runtime_util_object.PropertyPathMap.Options.Constructor.html" class="tsd-signature-type tsd-kind-interface">Constructor</a><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">PropertyPathMap</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><span class="tsd-signature-symbol">&gt;</span><a href="#constructorpropertypathmap" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Creates a new path map and optionally initializes it from accessor / value pairs.</p>
+<div class="tsd-comment tsd-typography"><p>Creates a new property path map and optionally initializes it from <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a> / value pairs.</p>
 <p>Later duplicate paths overwrite earlier values without changing the original insertion position. Resource limits
 are validated before initial entries are inserted and apply to every subsequent operation.</p>
 </div>
@@ -205,7 +205,7 @@ are validated before initial entries are inserted and apply to every subsequent 
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">entries</span>: <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Iterable.html" class="tsd-signature-type external" target="_blank">Iterable</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-symbol">[</span><a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">,</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><span class="tsd-signature-symbol">]</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span></span>
-<div class="tsd-comment tsd-typography"><p>Optional initial accessor / value entries.</p>
+<div class="tsd-comment tsd-typography"><p>Optional initial <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a> / value entries.</p>
 </div></li>
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/_runtime_util_object.PropertyPathMap.Options.Constructor.html" class="tsd-signature-type tsd-kind-interface">Constructor</a></span>
 <div class="tsd-comment tsd-typography"><p>Defensive storage and traversal limits.</p>
@@ -300,7 +300,7 @@ throws a <code>RangeError</code>.</p>
 <li>
 <div class="tsd-signature" id="sizesize"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">size</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Number of exact accessor paths currently stored.</p>
+<div class="tsd-comment tsd-typography"><p>Number of exact property paths currently stored.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open=""><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -332,9 +332,9 @@ collection once no active iterator or external references remain.</p>
 <h3 class="tsd-anchor-link" id="delete"><span>delete</span><a href="#delete" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="delete-1"><span class="tsd-kind-call-signature">delete</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">accessor</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#delete-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="delete-1"><span class="tsd-kind-call-signature">delete</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#delete-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Deletes the value stored at an exact accessor path.</p>
+<div class="tsd-comment tsd-typography"><p>Deletes the value stored at an exact property path.</p>
 <p>Descendant entries do not count as a match. Deleting <code>['settings']</code> does not remove
 <code>['settings', 'theme']</code>, and deleting a parentless path does not affect siblings.</p>
 <p>After removal, unused nodes are pruned from the terminal node toward the root. Pruning stops at the first node
@@ -343,14 +343,14 @@ that still stores a value or has another child.</p>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">accessor</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
-<div class="tsd-comment tsd-typography"><p>Dotted or exact property-key accessor.</p>
+<li><span><span class="tsd-kind-parameter">path</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
+<div class="tsd-comment tsd-typography"><p>Dotted or exact property-key path.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><p><code>true</code> when an entry existed and was removed; otherwise <code>false</code>.</p>
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-2">Throws<a href="#throws-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>accessor</code> is not a valid <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a>.</p>
+<h4 class="tsd-anchor-link" id="throws-2">Throws<a href="#throws-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>path</code> is not a valid <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a>.</p>
 </div>
 <div class="tsd-tag-throws">
 <h4 class="tsd-anchor-link" id="throws-3">Throws<a href="#throws-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the path exceeds the configured <code>maxPathDepth</code>.</p>
@@ -405,7 +405,7 @@ visits the complete map, which is already bounded by the configured <code>maxEnt
 <h3 class="tsd-anchor-link" id="get"><span>get</span><a href="#get" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="get-1"><span class="tsd-kind-call-signature">get</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">accessor</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><a href="#get-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="get-1"><span class="tsd-kind-call-signature">get</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><a href="#get-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Retrieves the value stored at an exact structural path.</p>
 <p><code>undefined</code> may mean either that the path is absent or that <code>undefined</code> is the stored value. Use <a href="#has" class="tsd-kind-method">has</a> when
@@ -414,14 +414,14 @@ that distinction matters.</p>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">accessor</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
-<div class="tsd-comment tsd-typography"><p>Dotted or exact property-key accessor.</p>
+<li><span><span class="tsd-kind-parameter">path</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
+<div class="tsd-comment tsd-typography"><p>Dotted or exact property-key path.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a></h4><p>Stored value or <code>undefined</code> when the exact path is absent.</p>
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-6">Throws<a href="#throws-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>accessor</code> is not a valid <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a>.</p>
+<h4 class="tsd-anchor-link" id="throws-6">Throws<a href="#throws-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>path</code> is not a valid <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a>.</p>
 </div>
 <div class="tsd-tag-throws">
 <h4 class="tsd-anchor-link" id="throws-7">Throws<a href="#throws-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the path exceeds the configured <code>maxPathDepth</code>.</p>
@@ -430,7 +430,7 @@ that distinction matters.</p>
 <h3 class="tsd-anchor-link" id="has"><span>has</span><a href="#has" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="has-1"><span class="tsd-kind-call-signature">has</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">accessor</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#has-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="has-1"><span class="tsd-kind-call-signature">has</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#has-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Determines whether a value is stored at an exact structural path.</p>
 <p>Descendant paths do not cause a prefix to be reported as present.</p>
@@ -438,14 +438,14 @@ that distinction matters.</p>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">accessor</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
-<div class="tsd-comment tsd-typography"><p>Dotted or exact property-key accessor.</p>
+<li><span><span class="tsd-kind-parameter">path</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
+<div class="tsd-comment tsd-typography"><p>Dotted or exact property-key path.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><p>Whether the exact path stores a value.</p>
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-8">Throws<a href="#throws-8" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>accessor</code> is not a valid <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a>.</p>
+<h4 class="tsd-anchor-link" id="throws-8">Throws<a href="#throws-8" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>path</code> is not a valid <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a>.</p>
 </div>
 <div class="tsd-tag-throws">
 <h4 class="tsd-anchor-link" id="throws-9">Throws<a href="#throws-9" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the path exceeds the configured <code>maxPathDepth</code>.</p>
@@ -612,7 +612,7 @@ resolved candidate property value.</p>
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="matchingkeys-1"><span class="tsd-kind-call-signature">matchingKeys</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/_runtime_util_object.PropertyPathMap.Options.MatchKeys.html" class="tsd-signature-type tsd-kind-interface">MatchKeys</a><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/IterableIterator.html" class="tsd-signature-type external" target="_blank">IterableIterator</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-keyword">readonly</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/PropertyKey.html" class="tsd-signature-type external" target="_blank">PropertyKey</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><a href="#matchingkeys-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Yields canonical stored paths whose complete accessors are available in a candidate value.</p>
+<div class="tsd-comment tsd-typography"><p>Yields canonical stored paths whose complete paths are available in a candidate value.</p>
 <p>This is a path-only projection of <a href="#matchingentries" class="tsd-kind-method">matchingEntries</a> and uses the same trie-aware pruning, prefix / stop
 bounds, property semantics, and depth-first trie order. Candidate terminal values are never requested solely for
 this iterator; properties are read only when descendant traversal requires them.</p>
@@ -641,10 +641,10 @@ this iterator; properties are read only when descendant traversal requires them.
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="matchingvalues-1"><span class="tsd-kind-call-signature">matchingValues</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_runtime_util_object.PropertyPathMap.Options.Match.html" class="tsd-signature-type tsd-kind-interface">Match</a> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">includePropertyValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">true</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/IterableIterator.html" class="tsd-signature-type external" target="_blank">IterableIterator</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-symbol">[</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">]</span><span class="tsd-signature-symbol">&gt;</span><a href="#matchingvalues-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Yields mapped values whose stored accessor paths are available in a candidate value.</p>
+<div class="tsd-comment tsd-typography"><p>Yields mapped values whose stored path paths are available in a candidate value.</p>
 <p>By default, this returns only each value stored in the map. Set <code>includePropertyValue</code> to <code>true</code> to return
 <code>[mappedValue, propertyValue]</code> tuples, where <code>propertyValue</code> is resolved from the candidate data object at the
-matching accessor path. Prefix and stop bounds follow the semantics documented by <a href="#matchingentries" class="tsd-kind-method">matchingEntries</a>.</p>
+matching property path. Prefix and stop bounds follow the semantics documented by <a href="#matchingentries" class="tsd-kind-method">matchingEntries</a>.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -667,10 +667,10 @@ matching accessor path. Prefix and stop bounds follow the semantics documented b
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="matchingvalues-2"><span class="tsd-kind-call-signature">matchingValues</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/_runtime_util_object.PropertyPathMap.Options.Match.html" class="tsd-signature-type tsd-kind-interface">Match</a> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">includePropertyValue</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">false</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/IterableIterator.html" class="tsd-signature-type external" target="_blank">IterableIterator</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><span class="tsd-signature-symbol">&gt;</span><a href="#matchingvalues-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Yields mapped values whose stored accessor paths are available in a candidate value.</p>
+<div class="tsd-comment tsd-typography"><p>Yields mapped values whose stored path paths are available in a candidate value.</p>
 <p>By default, this returns only each value stored in the map. Set <code>includePropertyValue</code> to <code>true</code> to return
 <code>[mappedValue, propertyValue]</code> tuples, where <code>propertyValue</code> is resolved from the candidate data object at the
-matching accessor path. Prefix and stop bounds follow the semantics documented by <a href="#matchingentries" class="tsd-kind-method">matchingEntries</a>.</p>
+matching property path. Prefix and stop bounds follow the semantics documented by <a href="#matchingentries" class="tsd-kind-method">matchingEntries</a>.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -693,10 +693,10 @@ matching accessor path. Prefix and stop bounds follow the semantics documented b
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="matchingvalues-3"><span class="tsd-kind-call-signature">matchingValues</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/_runtime_util_object.PropertyPathMap.Options.Match.html" class="tsd-signature-type tsd-kind-interface">Match</a><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/IterableIterator.html" class="tsd-signature-type external" target="_blank">IterableIterator</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">[</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">]</span><span class="tsd-signature-symbol">&gt;</span><a href="#matchingvalues-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Yields mapped values whose stored accessor paths are available in a candidate value.</p>
+<div class="tsd-comment tsd-typography"><p>Yields mapped values whose stored path paths are available in a candidate value.</p>
 <p>By default, this returns only each value stored in the map. Set <code>includePropertyValue</code> to <code>true</code> to return
 <code>[mappedValue, propertyValue]</code> tuples, where <code>propertyValue</code> is resolved from the candidate data object at the
-matching accessor path. Prefix and stop bounds follow the semantics documented by <a href="#matchingentries" class="tsd-kind-method">matchingEntries</a>.</p>
+matching property path. Prefix and stop bounds follow the semantics documented by <a href="#matchingentries" class="tsd-kind-method">matchingEntries</a>.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -720,7 +720,7 @@ matching accessor path. Prefix and stop bounds follow the semantics documented b
 <h3 class="tsd-anchor-link" id="set"><span>set</span><a href="#set" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="set-1"><span class="tsd-kind-call-signature">set</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">accessor</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#set-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="set-1"><span class="tsd-kind-call-signature">set</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">this</span><a href="#set-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Stores a value at an exact structural path.</p>
 <p>Existing trie nodes are inspected first so path depth, entry count, and node count limits can be validated before
@@ -730,8 +730,8 @@ A new entry copies and freezes its normalized path once for stable iteration.</p
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">accessor</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
-<div class="tsd-comment tsd-typography"><p>Dotted or exact property-key accessor.</p>
+<li><span><span class="tsd-kind-parameter">path</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
+<div class="tsd-comment tsd-typography"><p>Dotted or exact property-key path.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">value</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#v">V</a></span>
 <div class="tsd-comment tsd-typography"><p>Value to store. <code>undefined</code> is valid.</p>
@@ -740,7 +740,7 @@ A new entry copies and freezes its normalized path once for stable iteration.</p
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-throws">
-<h4 class="tsd-anchor-link" id="throws-26">Throws<a href="#throws-26" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>accessor</code> is not a valid <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a>.</p>
+<h4 class="tsd-anchor-link" id="throws-26">Throws<a href="#throws-26" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>path</code> is not a valid <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-kind-type-alias">PropertyPath</a>.</p>
 </div>
 <div class="tsd-tag-throws">
 <h4 class="tsd-anchor-link" id="throws-27">Throws<a href="#throws-27" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the path depth, entry count, or trie node count limit would be exceeded.</p>
