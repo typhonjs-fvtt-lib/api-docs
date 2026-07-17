@@ -1,0 +1,113 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><style>body { visibility: hidden; }</style><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="IE=edge"><title>pathKeyIterator | TyphonJS Runtime Library (FVTT) 0.3.0</title><meta name="description" content="Documentation for TyphonJS Runtime Library (FVTT) 0.3.0"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/highlight.css"><script defer="" src="../assets/main.js"></script><script async="" src="../assets/icons.js" id="tsd-icons-script"></script><script async="" src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script><link rel="stylesheet" href="../assets/dmt/dmt-components.css" layer="theme-dmt"><link rel="stylesheet" href="../assets/dmt/dmt-theme.css" layer="theme-dmt"><script src="../assets/dmt/dmt-components.js" type="module"></script><link rel="icon" href="../favicon.ico"><noscript><style>body { visibility: visible; }</style></noscript></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";</script>
+
+<div class="overlay"></div>
+<main><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container" id="dmt-toolbar"><a href="../index.html" class="title">TyphonJS Runtime Library (FVTT) 0.3.0</a>
+<a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main" tabindex="-1">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/_runtime_util_object.html">#runtime/util/object</a></li>
+<li><a href="" aria-current="page">pathKeyIterator</a></li></ul>
+<h1>Function pathKeyIterator</h1></div>
+<section class="tsd-panel">
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="pathkeyiterator"><span class="tsd-kind-call-signature">pathKeyIterator</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">object</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/_runtime_util_object.PathKeyIteratorOptions.html" class="tsd-signature-type tsd-kind-interface">PathKeyIteratorOptions</a><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/IterableIterator.html" class="tsd-signature-type external" target="_blank">IterableIterator</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-keyword">readonly</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/PropertyKey.html" class="tsd-signature-type external" target="_blank">PropertyKey</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><a href="#pathkeyiterator" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns an iterator of property-key path arrays useful with <a href="_runtime_util_object.safeAccess.html" class="tsd-kind-function">safeAccess</a> and <a href="_runtime_util_object.safeSet.html" class="tsd-kind-function">safeSet</a> by traversing
+the given object. Enumerable string and symbol keys are included, and numeric array indexes may be enabled.</p>
+<p>Traversal may be bounded by absolute property paths relative to <code>data</code>. <code>prefixPath</code> selects one branch and keeps
+all yielded paths absolute. <code>stopPath</code> yields the selected path itself and prunes every descendant beneath it.
+<code>maxDepth</code> limits traversal relative to <code>prefixPath</code>, or relative to the root when no prefix is supplied. Properties
+reached at the maximum depth are yielded as terminal paths and are not traversed further.</p>
+<p><code>maxResults</code> limits the number of yielded paths. <code>maxVisits</code> limits the number of enumerable properties and array
+indexes inspected; exceeding this budget throws before another property value is read. These limits reduce exposure
+to unexpectedly broad objects, sparse arrays with extreme lengths, getters, and proxy traps. Exceptions raised by
+getters or proxy operations are intentionally propagated.</p>
+<p>When both path bounds are supplied, <code>stopPath</code> must equal or descend from <code>prefixPath</code>. If <code>maxDepth</code> is also
+supplied, traversal stops at whichever boundary is reached first.</p>
+<p>Note: Keys are only generated for ordinary objects and arrays; Map and Set are not indexed. Array
+elements are treated as terminal paths even when their values are objects.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">data</span>: <span class="tsd-signature-type">object</span></span>
+<div class="tsd-comment tsd-typography"><p>An object to traverse for property path keys.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/_runtime_util_object.PathKeyIteratorOptions.html" class="tsd-signature-type tsd-kind-interface">PathKeyIteratorOptions</a></span>
+<div class="tsd-comment tsd-typography"><p>Traversal options.</p>
+</div>
+<div class="tsd-comment tsd-typography"><p>Defines bounded traversal options for <a href="#" class="tsd-kind-function">pathKeyIterator</a>.</p>
+<p>Returned paths remain absolute when a prefix is selected. <code>stopPath</code> must equal or descend from <code>prefixPath</code> when
+both are supplied.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5 id="arrayindex"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">arrayIndex</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>Whether numeric array indexes are included.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default">Default<a href="#default" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-3">false</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div></li>
+<li class="tsd-parameter">
+<h5 id="hasownonly"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">hasOwnOnly</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>Whether traversal is restricted to enumerable own properties.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-1">Default<a href="#default-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-3">true</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div></li>
+<li class="tsd-parameter">
+<h5 id="maxdepth"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">maxDepth</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>Maximum number of property-key segments traversed beneath a selected prefix, or beneath the root when no prefix
+is supplied. A value of <code>0</code> selects only the prefix itself when the iterator supports a prefix.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="maxresults"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">maxResults</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>Maximum number of paths or entries yielded by one traversal. Reaching this limit truncates normally.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="maxvisits"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">maxVisits</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>Maximum number of object properties or trie nodes processed during iterative traversal. Exceeding this limit
+throws.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="prefixpath"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">prefixPath</span><span class="tsd-signature-symbol">?: </span><a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></h5>
+<div class="tsd-comment tsd-typography"><p>Absolute enumerable property path selecting the object branch where traversal begins.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="stoppath"><code class="tsd-tag">Optional</code><span class="tsd-kind-property">stopPath</span><span class="tsd-signature-symbol">?: </span><a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></h5>
+<div class="tsd-comment tsd-typography"><p>Absolute property path yielded as terminal while pruning all descendants beneath it.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/IterableIterator.html" class="tsd-signature-type external" target="_blank">IterableIterator</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-keyword">readonly</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/PropertyKey.html" class="tsd-signature-type external" target="_blank">PropertyKey</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span></h4><p>An iterator of absolute readonly property-key paths.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws">Throws<a href="#throws" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>data</code>, a boolean option, a numeric limit, or a property-path option is invalid.</p>
+</div>
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-1">Throws<a href="#throws-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If <code>options.stopPath</code> is outside <code>options.prefixPath</code> or <code>options.maxVisits</code> is exceeded.</p>
+</div></div></div></li></ul></section></div>
+<div class="col-sidebar" tabindex="-1">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div></div>
+<div class="site-menu" tabindex="-1">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://github.com/typhonjs-fvtt-demo/essential-svelte-esm" class="tsd-nav-link">Demo - Essential Svelte ESM</a></nav>
+<nav class="tsd-navigation"><a href="../modules.html">TyphonJS Runtime Library (FVTT) 0.3.0</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+</ul></nav></div></div></div></main></body></html>
