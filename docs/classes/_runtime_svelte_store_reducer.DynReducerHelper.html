@@ -35,10 +35,10 @@ returned functions are also Svelte stores and can be added to a reducer as well 
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Returns the following filter functions:</p>
 <ul>
-<li>regexObjectQuery(accessors, options); suitable for object reducers matching one or more property keys /
-accessors against the store value as a regex. To access deeper entries into the object format the accessor
-string with <code>.</code> between entries to walk. Optional parameters include logging access warnings, case sensitivity,
-and passing in an existing store.</li>
+<li>regexObjectQuery(paths, options); suitable for object reducers matching one or more property paths
+against the store value as a regex. To access deeper entries into the object format the path as a dotted
+string between entries to walk or as a PropertyKey array. Optional parameters include logging
+access warnings, case sensitivity, and passing in an existing store.</li>
 </ul>
 </div>
 <h4 class="tsd-returns-title">Returns <a href="../interfaces/_runtime_svelte_store_reducer.DynReducerHelper.FilterAPI.html" class="tsd-signature-type tsd-kind-interface">FilterAPI</a></h4><p>All available filters.</p>
@@ -51,7 +51,7 @@ and passing in an existing store.</li>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Returns the following sort functions:</p>
 <ul>
-<li>objectByProp</li>
+<li>objectByPath</li>
 </ul>
 </div>
 <h4 class="tsd-returns-title">Returns <a href="../interfaces/_runtime_svelte_store_reducer.DynReducerHelper.SortAPI.html" class="tsd-signature-type tsd-kind-interface">SortAPI</a></h4><p>All available sort functions.</p>

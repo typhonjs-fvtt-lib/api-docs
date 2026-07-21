@@ -13,7 +13,7 @@
 <section class="tsd-panel">
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="normalizepropertypath"><span class="tsd-kind-call-signature">normalizePropertyPath</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-keyword">readonly</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/PropertyKey.html" class="tsd-signature-type external" target="_blank">PropertyKey</a><span class="tsd-signature-symbol">[]</span><a href="#normalizepropertypath" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="normalizepropertypath"><span class="tsd-kind-call-signature">normalizePropertyPath</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">errorMessage</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-keyword">readonly</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/PropertyKey.html" class="tsd-signature-type external" target="_blank">PropertyKey</a><span class="tsd-signature-symbol">[]</span><a href="#normalizepropertypath" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Converts a property path to its canonical readonly property-key array representation.</p>
 <p>Dotted strings are split on <code>.</code> while property-key arrays are returned unchanged. Exact array property-keys should be
@@ -24,6 +24,9 @@ used for symbols, numeric array indexes, empty-string keys, and property names c
 <ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">path</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
 <div class="tsd-comment tsd-typography"><p>Property path to normalize.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">errorMessage</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Optional custom error message.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-keyword">readonly</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/PropertyKey.html" class="tsd-signature-type external" target="_blank">PropertyKey</a><span class="tsd-signature-symbol">[]</span></h4><p>The path as a readonly property-key array.</p>
 

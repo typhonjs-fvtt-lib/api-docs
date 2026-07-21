@@ -1,0 +1,257 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><style>body { visibility: hidden; }</style><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="IE=edge"><title>ObjectByPath | TyphonJS Runtime Library (FVTT) 0.3.0</title><meta name="description" content="Documentation for TyphonJS Runtime Library (FVTT) 0.3.0"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/highlight.css"><script defer="" src="../assets/main.js"></script><script async="" src="../assets/icons.js" id="tsd-icons-script"></script><script async="" src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script><link rel="stylesheet" href="../assets/dmt/dmt-components.css" layer="theme-dmt"><link rel="stylesheet" href="../assets/dmt/dmt-theme.css" layer="theme-dmt"><script src="../assets/dmt/dmt-components.js" type="module"></script><link rel="icon" href="../favicon.ico"><noscript><style>body { visibility: visible; }</style></noscript></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";</script>
+
+<div class="overlay"></div>
+<main><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container" id="dmt-toolbar"><a href="../index.html" class="title">TyphonJS Runtime Library (FVTT) 0.3.0</a>
+<a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main" tabindex="-1">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/_runtime_svelte_store_reducer.html">#runtime/svelte/store/reducer</a></li>
+<li><a href="../modules/_runtime_svelte_store_reducer.DynReducerHelper.html">DynReducerHelper</a></li>
+<li><a href="../modules/_runtime_svelte_store_reducer.DynReducerHelper.Sort.html">Sort</a></li>
+<li><a href="" aria-current="page">ObjectByPath</a></li></ul>
+<h1>Interface ObjectByPath&lt;T&gt;</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>Defines the data object and sort / comparison function returned by <a href="_runtime_svelte_store_reducer.DynReducerHelper.SortAPI.html#objectbypath" class="tsd-kind-property">DynReducerHelper.sort.objectByPath</a>
+providing managed sorting and comparison utility for dynamic reducers.</p>
+<p>Several built-in sorting strategies are applied automatically based on the <code>typeof</code> the values being compared. This
+allows flexible, type-aware sorting without requiring a custom compare function for common data types.</p>
+<h3 id="built-in-handling" class="tsd-anchor-link">Built-in <code>typeof</code> handling<a href="#built-in-handling" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>Type (<code>typeof</code> value)</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td>Lexicographic order using <code>String.prototype.localeCompare()</code>.</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>Numeric ascending order using subtraction (<code>a - b</code>).</td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>false</code> sorts before <code>true</code> via numeric coercion (<code>Number(a) - Number(b)</code>).</td>
+</tr>
+<tr>
+<td><code>bigint</code></td>
+<td>Numeric ascending order using relational comparison (<code>a &lt; b ? -1 : a &gt; b ? 1 : 0</code>).</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>Special handling for <code>Date</code> objects sorted by <code>getTime()</code>; other objects compare as equal.</td>
+</tr>
+<tr>
+<td><code>undefined</code></td>
+<td>Treated as the lowest possible value (always sorts first).</td>
+</tr>
+<tr>
+<td>Other types (<code>symbol</code>, <code>function</code>)</td>
+<td>Not ordered — treated as equal and left in original sequence.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="custom-comparison" class="tsd-anchor-link">Custom comparison<a href="#custom-comparison" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Users may provide their own comparator configuration via the <code>customCompareFnMap</code> option, which can be:</p>
+<ul>
+<li>A plain function <code>(a, b) =&gt; number</code>.</li>
+<li>An object with a <code>.compare(a, b)</code> method.</li>
+<li>A static class exposing a <code>.compare(a, b)</code> method.</li>
+</ul>
+<p>These custom comparators override the default <code>typeof</code> handling for the property keys specified in the
+<code>customCompareFnMap</code>.</p>
+</div></section>
+<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">ObjectByPath</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#compare">compare</a><span class="tsd-signature-symbol">:</span> <a href="_runtime_svelte_store_reducer.DynReducer.Data.CompareFn.html" class="tsd-signature-type tsd-kind-interface">CompareFn</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-keyword">get</span> <a class="tsd-kind-get-signature" href="#pathpath">path</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-keyword">get</span> <a class="tsd-kind-get-signature" href="#statestate">state</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#getcustomcomparefnmap-1">getCustomCompareFnMap</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="../classes/_runtime_util_object.PropertyPathMap.html" class="tsd-signature-type tsd-kind-class">PropertyPathMap</a><span class="tsd-signature-symbol">&lt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../modules/_runtime_svelte_store_reducer.DynReducer.html" class="tsd-signature-type tsd-kind-namespace">DynReducer</a><span class="tsd-signature-symbol">.</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.Data.html" class="tsd-signature-type tsd-kind-namespace">Data</a><span class="tsd-signature-symbol">.</span><a href="../types/_runtime_svelte_store_reducer.DynReducer.Data.Sort.html" class="tsd-signature-type tsd-kind-type-alias">Sort</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">|</span> <a href="_runtime_svelte_store_reducer.DynReducer.Data.CompareFn.html" class="tsd-signature-type tsd-kind-interface">CompareFn</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#reset-1">reset</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#set-1">set</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#setcustomcomparefnmap-1">setCustomCompareFnMap</a><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">customCompareFnMap</span><span class="tsd-signature-symbol">:</span> <a href="../classes/_runtime_util_object.PropertyPathMap.html" class="tsd-signature-type tsd-kind-class">PropertyPathMap</a><span class="tsd-signature-symbol">&lt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../modules/_runtime_svelte_store_reducer.DynReducer.html" class="tsd-signature-type tsd-kind-namespace">DynReducer</a><span class="tsd-signature-symbol">.</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.Data.html" class="tsd-signature-type tsd-kind-namespace">Data</a><span class="tsd-signature-symbol">.</span><a href="../types/_runtime_svelte_store_reducer.DynReducer.Data.Sort.html" class="tsd-signature-type tsd-kind-type-alias">Sort</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">|</span> <a href="_runtime_svelte_store_reducer.DynReducer.Data.CompareFn.html" class="tsd-signature-type tsd-kind-interface">CompareFn</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#subscribe-1">subscribe</a><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">this</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">run</span><span class="tsd-signature-symbol">:</span> <a href="../types/svelte_store.Subscriber.html" class="tsd-signature-type tsd-kind-type-alias">Subscriber</a><span class="tsd-signature-symbol">&lt;</span><a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">invalidate</span><span class="tsd-signature-symbol">?:</span> <a href="../types/svelte_store.Invalidator.html" class="tsd-signature-type tsd-kind-type-alias">Invalidator</a><span class="tsd-signature-symbol">&lt;</span><a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../types/svelte_store.Unsubscriber.html" class="tsd-signature-type tsd-kind-type-alias">Unsubscriber</a><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#togglepath-1">togglePath</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="t"><span class="tsd-kind-type-parameter">T</span></span></li></ul></section>
+<section class="tsd-panel-group tsd-hierarchy">
+            <details class="tsd-hierarchy tsd-accordion">
+              <summary class="tsd-accordion-summary" data-key="inheritance-hierarchy">
+                 <h5>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><use href="#icon-chevronSmall"></use></svg>
+                  Hierarchy</h5>
+              </summary>
+              <div class="tsd-accordion-details">
+              <ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Omit.html" class="tsd-signature-type external" target="_blank">Omit</a><span class="tsd-signature-symbol">&lt;</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.html" class="tsd-signature-type tsd-kind-namespace">DynReducer</a><span class="tsd-signature-symbol">.</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.Data.html" class="tsd-signature-type tsd-kind-namespace">Data</a><span class="tsd-signature-symbol">.</span><a href="../types/_runtime_svelte_store_reducer.DynReducer.Data.Sort.html" class="tsd-signature-type tsd-kind-type-alias">Sort</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">"subscribe"</span><span class="tsd-signature-symbol">&gt;</span></li>
+<li class="tsd-hierarchy-item"><a href="svelte_store.Readable.html" class="tsd-signature-type tsd-kind-interface">Readable</a><span class="tsd-signature-symbol">&lt;</span><a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">&gt;</span>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">ObjectByPath (<a href="../hierarchy.html##runtime/svelte/store/reducer.DynReducerHelper.Sort.ObjectByPath">View Summary</a>)</span></li></ul></li></ul></div>
+           </details>
+         </section>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open=""><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">Index</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="accessors">Accessors<a href="#accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#path" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>path</span></a>
+<a href="#state" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>state</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#getcustomcomparefnmap" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Custom<wbr>Compare<wbr>Fn<wbr>Map</span></a>
+<a href="#reset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>reset</span></a>
+<a href="#set" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set</span></a>
+<a href="#setcustomcomparefnmap" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr>Custom<wbr>Compare<wbr>Fn<wbr>Map</span></a>
+<a href="#subscribe" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>subscribe</span></a>
+<a href="#togglepath" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>toggle<wbr>Path</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#compare" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>compare</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open=""><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="accessors-1">Accessors<a href="#accessors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="path"><span>path</span><a href="#path" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="pathpath"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">path</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Get the current object property being sorted.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></h4></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="state"><span>state</span><a href="#state" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="statestate"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">state</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Get the current sort state:</p>
+<pre><code><span class="hl-0">- </span><span class="hl-2">`none`</span><span class="hl-0"> </span><span class="hl-1">no</span><span class="hl-0"> </span><span class="hl-1">sorting</span><span class="hl-0">.</span><br><span class="hl-0">- </span><span class="hl-2">`asc`</span><span class="hl-0"> </span><span class="hl-1">ascending</span><span class="hl-0"> </span><span class="hl-1">sort</span><span class="hl-0">.</span><br><span class="hl-0">- </span><span class="hl-2">`desc`</span><span class="hl-0"> </span><span class="hl-1">descending</span><span class="hl-0"> </span><span class="hl-1">sort</span><span class="hl-0">.</span>
+</code><button>Copy</button></pre>
+
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open=""><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getcustomcomparefnmap"><span>get<wbr>Custom<wbr>Compare<wbr>Fn<wbr>Map</span><a href="#getcustomcomparefnmap" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getcustomcomparefnmap-1"><span class="tsd-kind-call-signature">getCustomCompareFnMap</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="../classes/_runtime_util_object.PropertyPathMap.html" class="tsd-signature-type tsd-kind-class">PropertyPathMap</a><span class="tsd-signature-symbol">&lt;</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.html" class="tsd-signature-type tsd-kind-namespace">DynReducer</a><span class="tsd-signature-symbol">.</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.Data.html" class="tsd-signature-type tsd-kind-namespace">Data</a><span class="tsd-signature-symbol">.</span><a href="../types/_runtime_svelte_store_reducer.DynReducer.Data.Sort.html" class="tsd-signature-type tsd-kind-type-alias">Sort</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <a href="_runtime_svelte_store_reducer.DynReducer.Data.CompareFn.html" class="tsd-signature-type tsd-kind-interface">CompareFn</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><a href="#getcustomcomparefnmap-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns any current custom compare function lookup map.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <a href="../classes/_runtime_util_object.PropertyPathMap.html" class="tsd-signature-type tsd-kind-class">PropertyPathMap</a><span class="tsd-signature-symbol">&lt;</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.html" class="tsd-signature-type tsd-kind-namespace">DynReducer</a><span class="tsd-signature-symbol">.</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.Data.html" class="tsd-signature-type tsd-kind-namespace">Data</a><span class="tsd-signature-symbol">.</span><a href="../types/_runtime_svelte_store_reducer.DynReducer.Data.Sort.html" class="tsd-signature-type tsd-kind-type-alias">Sort</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <a href="_runtime_svelte_store_reducer.DynReducer.Data.CompareFn.html" class="tsd-signature-type tsd-kind-interface">CompareFn</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span></h4></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="reset"><span>reset</span><a href="#reset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="reset-1"><span class="tsd-kind-call-signature">reset</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#reset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Resets <code>prop</code> and <code>state</code>.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="set"><span>set</span><a href="#set" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="set-1"><span class="tsd-kind-call-signature">set</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#set-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Sets the current sorted object property and sort state. You may provide partial data, but state must be
+one of: <code>none</code>, <code>asc</code>, or <code>desc</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">data</span>: <a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a></span>
+<div class="tsd-comment tsd-typography"><p>New prop / state data to set.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="setcustomcomparefnmap"><span>set<wbr>Custom<wbr>Compare<wbr>Fn<wbr>Map</span><a href="#setcustomcomparefnmap" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="setcustomcomparefnmap-1"><span class="tsd-kind-call-signature">setCustomCompareFnMap</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">customCompareFnMap</span><span class="tsd-signature-symbol">:</span> <a href="../classes/_runtime_util_object.PropertyPathMap.html" class="tsd-signature-type tsd-kind-class">PropertyPathMap</a><span class="tsd-signature-symbol">&lt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="../modules/_runtime_svelte_store_reducer.DynReducer.html" class="tsd-signature-type tsd-kind-namespace">DynReducer</a><span class="tsd-signature-symbol">.</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.Data.html" class="tsd-signature-type tsd-kind-namespace">Data</a><span class="tsd-signature-symbol">.</span><a href="../types/_runtime_svelte_store_reducer.DynReducer.Data.Sort.html" class="tsd-signature-type tsd-kind-type-alias">Sort</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">|</span> <a href="_runtime_svelte_store_reducer.DynReducer.Data.CompareFn.html" class="tsd-signature-type tsd-kind-interface">CompareFn</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setcustomcomparefnmap-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Sets the current custom compare function lookup map for object properties that require unique sorting.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">customCompareFnMap</span>: <a href="../classes/_runtime_util_object.PropertyPathMap.html" class="tsd-signature-type tsd-kind-class">PropertyPathMap</a><span class="tsd-signature-symbol">&lt;</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.html" class="tsd-signature-type tsd-kind-namespace">DynReducer</a><span class="tsd-signature-symbol">.</span><a href="../modules/_runtime_svelte_store_reducer.DynReducer.Data.html" class="tsd-signature-type tsd-kind-namespace">Data</a><span class="tsd-signature-symbol">.</span><a href="../types/_runtime_svelte_store_reducer.DynReducer.Data.Sort.html" class="tsd-signature-type tsd-kind-type-alias">Sort</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <a href="_runtime_svelte_store_reducer.DynReducer.Data.CompareFn.html" class="tsd-signature-type tsd-kind-interface">CompareFn</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>New custom compare function map to set.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="subscribe"><span>subscribe</span><a href="#subscribe" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="subscribe-1"><span class="tsd-kind-call-signature">subscribe</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">this</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">run</span><span class="tsd-signature-symbol">:</span> <a href="../types/svelte_store.Subscriber.html" class="tsd-signature-type tsd-kind-type-alias">Subscriber</a><span class="tsd-signature-symbol">&lt;</span><a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">invalidate</span><span class="tsd-signature-symbol">?:</span> <a href="../types/svelte_store.Invalidator.html" class="tsd-signature-type tsd-kind-type-alias">Invalidator</a><span class="tsd-signature-symbol">&lt;</span><a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../types/svelte_store.Unsubscriber.html" class="tsd-signature-type tsd-kind-type-alias">Unsubscriber</a><a href="#subscribe-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Subscribe on value changes.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">this</span>: <span class="tsd-signature-type">void</span></span></li>
+<li><span><span class="tsd-kind-parameter">run</span>: <a href="../types/svelte_store.Subscriber.html" class="tsd-signature-type tsd-kind-type-alias">Subscriber</a><span class="tsd-signature-symbol">&lt;</span><a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>subscription callback</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">invalidate</span>: <a href="../types/svelte_store.Invalidator.html" class="tsd-signature-type tsd-kind-type-alias">Invalidator</a><span class="tsd-signature-symbol">&lt;</span><a href="_runtime_svelte_store_reducer.DynReducerHelper.Sort.ObjectByPathData.html" class="tsd-signature-type tsd-kind-interface">ObjectByPathData</a><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>cleanup callback</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="../types/svelte_store.Unsubscriber.html" class="tsd-signature-type tsd-kind-type-alias">Unsubscriber</a></h4><aside class="tsd-sources">
+<p>Inherited from <a href="svelte_store.Readable.html">Readable</a>.<a href="svelte_store.Readable.html#subscribe">subscribe</a></p></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="togglepath"><span>toggle<wbr>Path</span><a href="#togglepath" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="togglepath-1"><span class="tsd-kind-call-signature">togglePath</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#togglepath-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Toggles current prop state and or initializes a new prop sort state. A property that is selected multiple
+times will cycle through ascending -&gt; descending -&gt; no sorting.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">path</span>: <a href="../types/_runtime_util_object.PropertyPath.html" class="tsd-signature-type tsd-kind-type-alias">PropertyPath</a></span>
+<div class="tsd-comment tsd-typography"><p>Object property path to activate.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open=""><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="compare"><span>compare</span><a href="#compare" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">compare</span><span class="tsd-signature-symbol">:</span> <a href="_runtime_svelte_store_reducer.DynReducer.Data.CompareFn.html" class="tsd-signature-type tsd-kind-interface">CompareFn</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#t">T</a><span class="tsd-signature-symbol">&gt;</span></div>
+<div class="tsd-comment tsd-typography"><p>A callback function that compares two values.</p>
+</div><aside class="tsd-sources">
+<p>Inherited from Omit.compare</p></aside></section></section></details></div>
+<div class="col-sidebar" tabindex="-1">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open="" class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details" tabindex="-1"><a href="#built-in-handling"><span>Built-<wbr>in  handling</span></a><a href="#custom-comparison"><span>Custom comparison</span></a>
+<details open="" class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Accessors</summary>
+<div><a href="#path"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>path</span></a><a href="#state"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>state</span></a></div></details>
+<details open="" class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
+<div><a href="#getcustomcomparefnmap"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Custom<wbr>Compare<wbr>Fn<wbr>Map</span></a><a href="#reset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>reset</span></a><a href="#set"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set</span></a><a href="#setcustomcomparefnmap"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr>Custom<wbr>Compare<wbr>Fn<wbr>Map</span></a><a href="#subscribe" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>subscribe</span></a><a href="#togglepath"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>toggle<wbr>Path</span></a></div></details>
+<details open="" class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
+<div><a href="#compare" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>compare</span></a></div></details></div></details></div>
+<div class="site-menu" tabindex="-1">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://github.com/typhonjs-fvtt-demo/essential-svelte-esm" class="tsd-nav-link">Demo - Essential Svelte ESM</a></nav>
+<nav class="tsd-navigation"><a href="../modules.html">TyphonJS Runtime Library (FVTT) 0.3.0</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+</ul></nav></div></div></div></main></body></html>
