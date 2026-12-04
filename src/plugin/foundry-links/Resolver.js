@@ -5,7 +5,7 @@ import {
    ReflectionKind,
    RendererEvent }                     from 'typedoc';
 
-import { discoverAllReferenceTypes }   from 'typedoc/node';
+import { discoverAllReferenceTypes }   from '../../../node_modules/typedoc/dist/node-utils.js';
 
 import { resolvers }                   from './resolvers/index.js';
 
