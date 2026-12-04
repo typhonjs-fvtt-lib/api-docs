@@ -13,8 +13,8 @@
     "skipLibCheck" : true,
 
     "types": [
-      "@league-of-foundry-developers/foundry-vtt-types",
-      "@typhonjs-fvtt/runtime/types/fvtt-shim/league"
+      "@7h3laughingman/foundry-types",
+      "@typhonjs-fvtt/runtime/types/fvtt-shim/pf2e"
     ],
   },
   "include" : [
