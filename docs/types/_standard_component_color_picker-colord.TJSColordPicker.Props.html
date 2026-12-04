@@ -14,7 +14,7 @@
 <section class="tsd-panel tsd-comment">
 <div class="tsd-comment tsd-typography"><p>Props type alias for <a href="../classes/_standard_component_color_picker-colord.TJSColordPicker.html" class="tsd-kind-class">associated component</a>.</p>
 </div></section>
-<div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">Props</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#color">color</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#options">options</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#webstorage">webStorage</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div>
+<div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">Props</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#color">color</a><span class="tsd-signature-symbol">?:</span> <a href="_standard_component_color_picker-colord.TJSColordPickerColor.html" class="tsd-signature-type tsd-kind-type-alias">TJSColordPickerColor</a><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#options">options</a><span class="tsd-signature-symbol">?:</span> <a href="_standard_component_color_picker-colord.TJSColordPickerOptions.html" class="tsd-signature-type tsd-kind-type-alias">TJSColordPickerOptions</a><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#webstorage">webStorage</a><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/_runtime_svelte_store_web-storage.WebStorage.html" class="tsd-signature-type tsd-kind-interface">WebStorage</a><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open=""><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -31,13 +31,20 @@
 <section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="color"><code class="tsd-tag">Optional</code><span>color</span><a href="#color" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">color</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span></div></section>
+<div class="tsd-signature"><span class="tsd-kind-property">color</span><span class="tsd-signature-symbol">?:</span> <a href="_standard_component_color_picker-colord.TJSColordPickerColor.html" class="tsd-signature-type tsd-kind-type-alias">TJSColordPickerColor</a></div>
+<div class="tsd-comment tsd-typography"><p>color properties</p>
+</div></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="options"><code class="tsd-tag">Optional</code><span>options</span><a href="#options" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span></div></section>
+<div class="tsd-signature"><span class="tsd-kind-property">options</span><span class="tsd-signature-symbol">?:</span> <a href="_standard_component_color_picker-colord.TJSColordPickerOptions.html" class="tsd-signature-type tsd-kind-type-alias">TJSColordPickerOptions</a></div>
+<div class="tsd-comment tsd-typography"><p>User settable options / customization properties.</p>
+</div></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="webstorage"><code class="tsd-tag">Optional</code><span>web<wbr>Storage</span><a href="#webstorage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">webStorage</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span></div></section></section></details></div>
+<div class="tsd-signature"><span class="tsd-kind-property">webStorage</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/_runtime_svelte_store_web-storage.WebStorage.html" class="tsd-signature-type tsd-kind-interface">WebStorage</a></div>
+<div class="tsd-comment tsd-typography"><p>External shared WebStorage instance. By assigning an external <code>WebStorage</code> instance you can share state like
+the saved colors plugin across color picker instances.</p>
+</div></section></section></details></div>
 <div class="col-sidebar" tabindex="-1">
 <div class="page-menu">
 <div class="tsd-navigation settings">
