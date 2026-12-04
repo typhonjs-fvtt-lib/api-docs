@@ -84,15 +84,19 @@ function processPackageRuntime()
 
    const packageJSON = JSON.parse(fs.readFileSync(`${pathNPM}/package.json`, 'utf-8'));
 
+   // TODO: Evaluate exposing TRL shim types
+
    const ignoreKeys = [
       './package.json',
       './rollup',
-      './types/fvtt-shim/league',
-      './types/fvtt-shim/pf2e'
+      // './types/fvtt-shim/league',
+      // './types/fvtt-shim/pf2e'
    ];
 
    // These exports keys have types, but not defined in exports.
    const syntheticTypeKeys = [
+      // './types/fvtt-shim/league',
+      // './types/fvtt-shim/pf2e'
    ];
 
    for (const [key, value] of Object.entries(packageJSON.exports))
