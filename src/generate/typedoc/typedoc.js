@@ -85,7 +85,10 @@ export async function typedoc(logLevel = LogLevel.Verbose)
          '@typhonjs-typedoc/ts-lib-docs/typedoc/ts-links/dom/2024',
          '@typhonjs-typedoc/ts-lib-docs/typedoc/ts-links/es/2024',
          './dist/plugin/foundry-links/index.js',
+         './dist/plugin/fvtt-router/index.js',
       ],
+
+      router: 'fvtt-router',
 
       // Boosts relevance for classes and function in search.
       searchGroupBoosts,
