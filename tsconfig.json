@@ -17,6 +17,10 @@
       "@typhonjs-fvtt/runtime/types/fvtt-shim/pf2e"
     ],
   },
+  "files": [
+    "./.doc-gen/#runtime/types/fvtt-shim/pf2e/index.d.ts",
+    "./.doc-gen/#runtime/types/fvtt-shim/league/index.d.ts"
+  ],
   "include" : [
     "./.doc-gen/**/*"
   ]
