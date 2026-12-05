@@ -1,0 +1,9 @@
+# Set line endings.
+* text eol=lf
+
+# Explicitly mark binary files.
+*.png binary
+*.jpg binary
+*.ico binary
+*.webp binary
+*.webm binary
