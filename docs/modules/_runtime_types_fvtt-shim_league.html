@@ -8,7 +8,35 @@
 <div class="tsd-page-title">
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 </ul>
-<h1>Package #runtime/types/fvtt-shim/league</h1></div></div>
+<h1>Package #runtime/types/fvtt-shim/league</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>TRL supports the following community TypeScript declarations for Foundry VTT:</p>
+<ul>
+<li>
+<p><a href="https://www.npmjs.com/package/@league-of-foundry-developers/foundry-vtt-types">@league-of-foundry-developers/foundry-vtt-types</a></p>
+</li>
+<li>
+<p><a href="https://www.npmjs.com/package/@7h3laughingman/foundry-types">@7h3laughingman/foundry-types</a></p>
+</li>
+<li>
+<p><a href="https://www.npmjs.com/package/@7h3laughingman/pf2e-types">@7h3laughingman/pf2e-types</a></p>
+</li>
+</ul>
+<p>To support multiple variations of Foundry VTT types, TRL re-exports a global Foundry VTT type shim under the
+<code>fvtt.&lt;XXX&gt;</code> namespace that references common global types between the <code>pf2e</code> and <code>league</code> types. This shim is
+mostly used internally to TRL, but you may also see the shim used in demo code that may be configured with either
+Foundry VTT type variations.</p>
+<p>If you are using TypeScript via <code>tsconfig.json</code> or ESM / JS development via an IDE that supports <code>jsconfig.json</code>
+choose the appropriate shim based on the types of your choice.</p>
+<pre><code class="jsonc"><span class="hl-7">// Example `tsconfig.json` &amp; `@league-of-foundry-developers/foundry-vtt-types`</span><br><span class="hl-0">{</span><br><span class="hl-0">  </span><span class="hl-19">"compilerOptions"</span><span class="hl-0">: {</span><br><span class="hl-0">    </span><span class="hl-19">"module"</span><span class="hl-0">: </span><span class="hl-2">"ESNext"</span><span class="hl-0">,</span><br><span class="hl-0">    </span><span class="hl-19">"moduleResolution"</span><span class="hl-0">: </span><span class="hl-2">"Bundler"</span><span class="hl-0">,</span><br><span class="hl-0">    </span><span class="hl-19">"target"</span><span class="hl-0">: </span><span class="hl-2">"ES2022"</span><span class="hl-0">,</span><br><br><span class="hl-0">    </span><span class="hl-19">"types"</span><span class="hl-0">: [</span><br><span class="hl-0">      </span><span class="hl-2">"@league-of-foundry-developers/foundry-vtt-types"</span><span class="hl-0">,</span><br><span class="hl-0">      </span><span class="hl-2">"@typhonjs-fvtt/runtime/types/fvtt-shim/league"</span><br><span class="hl-0">    ],</span><br><br><span class="hl-0">    </span><span class="hl-19">"isolatedModules"</span><span class="hl-0">: </span><span class="hl-3">true</span><span class="hl-0">,</span><br><span class="hl-0">    </span><span class="hl-19">"sourceMap"</span><span class="hl-0">: </span><span class="hl-3">true</span><span class="hl-0">,</span><br><br><span class="hl-0">    </span><span class="hl-19">"strict"</span><span class="hl-0">: </span><span class="hl-3">true</span><span class="hl-0">,</span><br><br><span class="hl-0">    </span><span class="hl-19">"forceConsistentCasingInFileNames"</span><span class="hl-0">: </span><span class="hl-3">true</span><span class="hl-0">,</span><br><span class="hl-0">    </span><span class="hl-19">"verbatimModuleSyntax"</span><span class="hl-0">: </span><span class="hl-3">true</span><br><span class="hl-0">  },</span><br><br><span class="hl-0">  </span><span class="hl-19">"include"</span><span class="hl-0">: [</span><span class="hl-2">"src/**/*"</span><span class="hl-0">],</span><br><span class="hl-0">  </span><span class="hl-19">"exclude"</span><span class="hl-0">: [</span><span class="hl-2">"node_modules/*"</span><span class="hl-0">]</span><br><span class="hl-0">}</span>
+</code><button type="button">Copy</button></pre>
+
+<pre><code class="jsonc"><span class="hl-7">// Example `jsconfig.json` for VSCode &amp; `@league-of-foundry-developers/foundry-vtt-types`</span><br><span class="hl-0">{</span><br><span class="hl-0">  </span><span class="hl-19">"compilerOptions"</span><span class="hl-0"> : {</span><br><span class="hl-0">    </span><span class="hl-19">"checkJs"</span><span class="hl-0">: </span><span class="hl-3">true</span><span class="hl-0">,</span><br><span class="hl-0">    </span><span class="hl-19">"lib"</span><span class="hl-0">: [</span><span class="hl-2">"ES2022"</span><span class="hl-0">, </span><span class="hl-2">"DOM"</span><span class="hl-0">],</span><br><span class="hl-0">    </span><span class="hl-19">"module"</span><span class="hl-0">: </span><span class="hl-2">"ES2022"</span><span class="hl-0">,</span><br><span class="hl-0">    </span><span class="hl-19">"moduleResolution"</span><span class="hl-0"> : </span><span class="hl-2">"bundler"</span><span class="hl-0">,</span><br><span class="hl-0">    </span><span class="hl-19">"target"</span><span class="hl-0">: </span><span class="hl-2">"ES2022"</span><span class="hl-0">,</span><br><br><span class="hl-0">    </span><span class="hl-19">"types"</span><span class="hl-0">: [</span><br><span class="hl-0">      </span><span class="hl-2">"@league-of-foundry-developers/foundry-vtt-types"</span><span class="hl-0">,</span><br><span class="hl-0">      </span><span class="hl-2">"@typhonjs-fvtt/runtime/types/fvtt-shim/league"</span><br><span class="hl-0">    ]</span><br><span class="hl-0">  },</span><br><span class="hl-0">  </span><span class="hl-19">"exclude"</span><span class="hl-0">: [</span><span class="hl-2">"dist"</span><span class="hl-0">, </span><span class="hl-2">"node_modules"</span><span class="hl-0">],</span><br><span class="hl-0">  </span><span class="hl-19">"include"</span><span class="hl-0">: [</span><span class="hl-2">"src"</span><span class="hl-0">]</span><br><span class="hl-0">}</span>
+</code><button type="button">Copy</button></pre>
+
+</div></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open=""><summary class="tsd-accordion-summary" data-key="section-References"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="references">References<a href="#references" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="fvtt"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Namespace"><use href="../assets/icons.svg#icon-4"></use></svg><span>fvtt</span><span>&nbsp;→&nbsp;</span><a href="_runtime_types_fvtt-shim_pf2e.fvtt.html">fvtt</a><a href="#fvtt" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details></div>
 <div class="col-sidebar" tabindex="-1">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -19,7 +47,12 @@
 <ul id="tsd-filter-options">
 <li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
 <li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li></ul></div>
-<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open="" class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details" tabindex="-1">
+<details open="" class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-References"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>References</summary>
+<div><a href="#fvtt"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Reference"><use href="../assets/icons.svg#icon-4194304"></use></svg><span>fvtt</span></a></div></details></div></details></div>
 <div class="site-menu" tabindex="-1">
 <nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://github.com/typhonjs-fvtt-demo/essential-svelte-esm" class="tsd-nav-link">Demo - Essential Svelte ESM</a></nav>
 <nav class="tsd-navigation"><a href="../modules.html">TyphonJS Runtime Library (FVTT) 0.3.0</a>
